@@ -25,7 +25,7 @@ export default function AppFooter() {
           color: "#fff",
         }}
       >
-        {/* Lớp ép hue/saturation = #DD673C giống Figma */}
+        {/* Lớp ép hue/saturation để về tông cam theo Figma */}
         <div
           style={{
             position: "absolute",
@@ -35,13 +35,14 @@ export default function AppFooter() {
             pointerEvents: "none",
           }}
         />
-        {/* Lớp đệm mờ để tăng “độ cam”, chỉnh 0.12–0.25 để khớp */}
+        {/* Lớp gradient tạo chiều sâu cam, dịu hơn để lộ texture */}
         <div
           style={{
             position: "absolute",
             inset: 0,
-            background: "#DD673C",
-            opacity: 0.9,
+            background:
+              "linear-gradient(180deg, rgba(221,103,60,0.62) 0%, rgba(192,72,39,0.74) 100%)",
+            opacity: 1,
             pointerEvents: "none",
           }}
         />
@@ -49,7 +50,7 @@ export default function AppFooter() {
           style={{
             maxWidth: 1200,
             margin: "0 auto",
-            padding: "56px 16px 28px",
+            padding: "56px 16px 32px",
           }}
         >
           {/* logo giữa trong hộp trắng */}
@@ -57,7 +58,7 @@ export default function AppFooter() {
             style={{
               display: "flex",
               justifyContent: "center",
-              marginBottom: 18,
+              marginBottom: 20,
             }}
           >
             <div
@@ -81,8 +82,9 @@ export default function AppFooter() {
             style={{
               textAlign: "center",
               fontWeight: 700,
-              fontSize: 18,
-              letterSpacing: 0.2,
+              fontSize: 20,
+              textTransform: "uppercase",
+              letterSpacing: 0.4,
               marginBottom: 18,
             }}
           >
@@ -92,10 +94,10 @@ export default function AppFooter() {
           {/* Gạch ngang */}
           <div
             style={{
-              width: "86%",
+              width: "84%",
               height: 1,
-              background: "rgba(255,255,255,0.6)",
-              margin: "0 auto 26px",
+              background: "rgba(255,255,255,0.5)",
+              margin: "0 auto 28px",
             }}
           />
 
@@ -129,17 +131,17 @@ export default function AppFooter() {
                 THEO DÕI CHÚNG TÔI TẠI
               </Text>
               <Space size={16} style={{ marginTop: 14 }}>
-                <a href="#" className="social-circle" aria-label="Facebook">
+                <a href="#" className="footer-social-circle" aria-label="Facebook">
                   <FacebookFilled />
                 </a>
-                <a href="#" className="social-circle" aria-label="YouTube">
+                <a href="#" className="footer-social-circle" aria-label="YouTube">
                   <YoutubeFilled />
                 </a>
               </Space>
             </Col>
 
             <Col xs={24} md={8}>
-              <div style={{ lineHeight: 1.8 }}>
+              <div style={{ lineHeight: 1.8, color: "rgba(255,255,255,0.92)" }}>
                 <em>
                   “Hạnh phúc là điểm khởi đầu của giáo dục và cũng là đích đến
                   cuối cùng. Giang, với hơn 10 năm kinh nghiệm giảng dạy và
@@ -148,7 +150,7 @@ export default function AppFooter() {
                   bằng JLPT…”
                 </em>
               </div>
-              <div style={{ marginTop: 10, fontWeight: 700 }}>
+              <div style={{ marginTop: 10, fontWeight: 700, fontStyle: "italic" }}>
                 Giang Suke Sensei – CEO Mankai Academy
               </div>
             </Col>
@@ -158,15 +160,34 @@ export default function AppFooter() {
           <div
             style={{
               textAlign: "left",
-              marginTop: 28,
-              fontSize: 13,
-              opacity: 0.95,
+              marginTop: 32,
+              fontSize: 12,
+              color: "rgba(255,255,255,0.85)",
             }}
           >
-            © 2025 By Rikkei Academy – Rikkei Education. All rights reserved.
+            © 2024 By Rikkei Academy – Rikkei Education – All rights reserved.
           </div>
         </div>
       </div>
+      {/* CSS nhỏ cho social buttons để giống bản thiết kế */}
+      <style>{`
+        .footer-social-circle {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          color: #fff;
+          border: 1px solid rgba(255, 255, 255, 0.8);
+          font-size: 18px;
+          transition: all .2s ease;
+        }
+        .footer-social-circle:hover {
+          background: rgba(255, 255, 255, 0.15);
+          border-color: #fff;
+        }
+      `}</style>
     </AntFooter>
   );
 }
@@ -177,17 +198,17 @@ function Line({ icon, label, text }) {
     <Space align="start" size={12}>
       <span
         style={{
-          width: 36,
-          height: 36,
+          width: 42,
+          height: 42,
           borderRadius: "50%",
           background: "#fff",
           color: BRAND,
           display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: 16,
+          fontSize: 18,
           boxShadow: "0 2px 8px rgba(0,0,0,0.12)",
-          flex: "0 0 36px",
+          flex: "0 0 42px",
         }}
       >
         {icon}
@@ -196,7 +217,7 @@ function Line({ icon, label, text }) {
         <Text strong style={{ color: "#fff" }}>
           {label}{" "}
         </Text>
-        <span>{text}</span>
+        <span style={{ color: "rgba(255,255,255,0.92)" }}>{text}</span>
       </div>
     </Space>
   );
